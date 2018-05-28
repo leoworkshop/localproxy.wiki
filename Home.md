@@ -20,16 +20,16 @@ JOptionPane.showMessageDialog(null, "I wanna to tell you that ...", JOptionPane.
 メソッドsetAlwaysOnTop はJOptionPaneに存在しない。
 しょうがないが、次のように実装してみる。
 
-`Thread thread = new Thread(new Runnable(){`
-  `@Override`
-  `public void run() {`
-    `JFrame frame = new JFrame();`
-    `frame.setAlwaysOnTop(true);`
-    `JOptionPane.showMessageDialog(null, "I wanna to tell you that ...", JOptionPane.WARNING_MESSAGE);`
-    `frame.setAlwaysOnTop(false);`
-  `}`
-`});`
-`thread.start();`
+Thread thread = new Thread(new Runnable(){
+  @Override
+  public void run() {
+    JFrame frame = new JFrame();
+    frame.setAlwaysOnTop(true);
+    JOptionPane.showMessageDialog(null, "I wanna to tell you that ...", JOptionPane.WARNING_MESSAGE);
+    frame.setAlwaysOnTop(false);
+  }
+});
+thread.start();
 
 
 
